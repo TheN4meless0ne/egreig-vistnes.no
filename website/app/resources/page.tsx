@@ -4,6 +4,7 @@ import { formatDate, formatBytes } from '../lib/content/format'
 import Link from '../components/parts/link'
 import DownloadIcon from '../components/parts/icon/download'
 import EyeIcon from '../components/parts/icon/eye'
+import { fileContentUrl } from '../lib/content/fileUrl'
 
 export const metadata = {
     title: 'Resources',
@@ -23,10 +24,9 @@ async function ResourcesList() {
             className="flex items-center justify-between gap-4 border-b border-neutral-200 pb-4"
         >
             <div className="min-w-0">
-                {item.file?.downloadUrl ? (
+                {item.file ? (
                     <a
-                        href={item.file.downloadUrl}
-                        download={item.file.name}
+                        href={fileContentUrl(item.file, 'attachment')}
                         className="text-lg font-medium hover:underline truncate block"
                     >
                         {item.file.name}
@@ -53,10 +53,9 @@ async function ResourcesList() {
                         </span>
                     </Link>
                 )}
-                {item.file?.downloadUrl && (
+                {item.file && (
                     <a
-                        href={item.file.downloadUrl}
-                        download={item.file.name}
+                        href={fileContentUrl(item.file, 'attachment')}
                         className="p-2 rounded-lg transition-colors hover:bg-foreground/10 active:bg-foreground/20"
                     >
                         <DownloadIcon />

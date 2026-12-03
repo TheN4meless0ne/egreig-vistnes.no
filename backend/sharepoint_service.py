@@ -213,5 +213,19 @@ def list_folder(key: str) -> list[LibraryItem]:
     return items
 
 
+def find_item(key: str, item_id: str, refresh: bool = False) -> LibraryItem | None:
+    """Look up one file by ID, but only within the given library folder.
+
+    Going through list_folder (rather than /drive/items/{id} directly) is
+    deliberate: it means an ID from anywhere else in the drive can never be
+    served, only files that are actually listed on the site. refresh=True
+    drops the cached listing first, for when a cached download URL has
+    expired.
+    """
+    if refresh:
+        _listing_cache.pop(key, None)
+    return next((item for item in list_folder(key) if item.id == item_id), None)
+
+
 def library_item_to_dict(item: LibraryItem) -> dict:
     return asdict(item)
