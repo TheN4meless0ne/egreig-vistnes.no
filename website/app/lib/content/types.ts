@@ -6,7 +6,7 @@ export type ContentSourceKind = "local" | "sharepoint";
  * - "mdx"/"markdown": full text preview via MDXRemote (local files are always
  *   "mdx"; SharePoint .md files are "markdown", .mdx are "mdx" — both render
  *   through the same pipeline).
- * - "pdf": embedded via an <iframe> pointing at the file's download URL.
+ * - "pdf": rendered client-side with pdf.js (see components/content/pdfViewer.tsx).
  * - "office": embedded via the Office Online viewer (Word/Excel/PowerPoint).
  * - "none": no inline preview — download/open link only.
  */
@@ -14,9 +14,14 @@ export type PreviewKind = "mdx" | "markdown" | "pdf" | "office" | "none";
 
 /** SharePoint-only file metadata, present when source is "sharepoint". */
 export type ContentFile = {
+    /** SharePoint drive item ID, used to build same-origin file URLs (see fileUrl.ts). */
+    id: string;
     name: string;
     extension: string;
     size: number;
+    /** Graph's pre-authenticated link: served as an attachment and expires after
+     * about an hour. Server-side use only (text previews, Office viewer); links
+     * rendered for visitors should go through fileContentUrl() instead. */
     downloadUrl: string | null;
     webUrl: string;
     libraryKey: string;

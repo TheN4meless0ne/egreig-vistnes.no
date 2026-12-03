@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { getContentItemBySlug } from '../../lib/content'
 import { formatDate, formatBytes } from '../../lib/content/format'
 import ContentPreview from '../../components/content/preview'
+import { fileContentUrl } from '../../lib/content/fileUrl'
 
 async function Resource({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params
@@ -19,10 +20,9 @@ async function Resource({ params }: { params: Promise<{ slug: string }> }) {
                 Uploaded {formatDate(item.date, true)}
                 {item.file && ` · ${formatBytes(item.file.size)}`}
             </p>
-            {item.file?.downloadUrl && (
+            {item.file && item.previewKind !== 'pdf' && (
                 <a
-                    href={item.file.downloadUrl}
-                    download={item.file.name}
+                    href={fileContentUrl(item.file, 'attachment')}
                     className="text-sm underline mb-4 self-start"
                 >
                     Download {item.file.name}
