@@ -75,6 +75,7 @@ function toContentItem(raw: RawLibraryItem, libraryKey: string): ContentItem {
         featured: raw.featured,
         previewKind: previewKindForExtension(raw.extension),
         file: {
+            id: raw.id,
             name: raw.name,
             extension: raw.extension,
             size: raw.size,
