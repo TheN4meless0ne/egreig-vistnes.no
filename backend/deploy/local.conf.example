@@ -1,0 +1,21 @@
+# Machine-specific drop-in for egreig-vistnes-backend.service.
+#
+# Install as:
+#   /etc/systemd/system/egreig-vistnes-backend.service.d/local.conf
+# then replace the placeholders. This file lives outside the repo once
+# installed, so `git pull` never touches it.
+#
+#   <PI_USER>   Linux user the service runs as (e.g. pi)
+#   <REPO_PATH> absolute path to the repo checkout (e.g. /home/pi/egreig-vistnes.no)
+
+[Service]
+User=<PI_USER>
+Group=<PI_USER>
+WorkingDirectory=<REPO_PATH>/backend
+ReadWritePaths=<REPO_PATH>
+
+# gthread workers so a slow file download (/api/library/.../content
+# streams PDFs) occupies a thread rather than a whole worker process, and a
+# longer timeout so a large file isn't killed mid-stream (the sync worker's
+# default is 30 s per request).
+ExecStart=<REPO_PATH>/.venv/bin/gunicorn --bind 0.0.0.0:5001 --workers 2 --worker-class gthread --threads 4 --timeout 120 app:app

@@ -1,3 +1,12 @@
+# Generic part of the unit. Safe to re-copy into /etc/systemd/system after
+# every pull: nothing in here is specific to one machine.
+#
+# Machine-specific settings (user, paths, gunicorn command) live in a
+# drop-in instead, at
+#   /etc/systemd/system/egreig-vistnes-backend.service.d/local.conf
+# which systemd merges on top of this file. See local.conf.example and
+# README.md in this folder.
+
 [Unit]
 Description=egreig-vistnes.no Flask backend (gunicorn)
 After=network-online.target
@@ -5,19 +14,15 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-User=<PI_USER>
-Group=<PI_USER>
-WorkingDirectory=<REPO_PATH>/backend
 Environment=PYTHONUNBUFFERED=1
-ExecStart=<REPO_PATH>/.venv/bin/gunicorn --bind 0.0.0.0:5001 --workers 3 app:app
 Restart=on-failure
 RestartSec=5
 
 # Hardening — comment out if it causes trouble, but worth trying first.
+# ReadWritePaths is set in the drop-in, since it needs the repo path.
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
-ReadWritePaths=<REPO_PATH>
 
 [Install]
 WantedBy=multi-user.target
