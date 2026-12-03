@@ -171,7 +171,7 @@ export default function PdfViewer({ src, downloadHref, fileName }: PdfViewerProp
                 </div>
             </div>
 
-            <div ref={scrollRef} className="h-[80vh] overflow-auto bg-foreground/5 p-4">
+            <div ref={scrollRef} className="max-h-[80vh] overflow-auto bg-foreground/5 p-4">
                 {status.kind === "loading" && (
                     <div className="mx-auto w-full max-w-full aspect-[1/1.414] rounded bg-foreground/10 animate-pulse" />
                 )}
