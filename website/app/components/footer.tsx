@@ -2,13 +2,7 @@ import { IconButton, FooterLink } from "./parts/button";
 import Link from "./parts/link";
 import Logo from "./logo";
 import { getTrademark } from "../lib/trademark";
-
-const ICON_LINKS = [
-    { icon: "LinkedIn", label: "LinkedIn", destination: "https://linkedin.egreig-vistnes.no" },
-    { icon: "Github", label: "GitHub", destination: "https://github.egreig-vistnes.no" },
-    { icon: "XLogo", label: "X", destination: "https://x.egreig-vistnes.no" },
-    { icon: "YouTube", label: "YouTube", destination: "https://youtube.egreig-vistnes.no" },
-];
+import { SOCIAL_LINKS } from "../lib/social";
 
 const NAV_LINKS = [
     { name: "Portfolio", destination: "/portfolio" },
@@ -24,7 +18,7 @@ const RESOURCE_LINKS = [
 function IconLinks() {
     return (
         <div className="grid grid-cols-2 md:grid-cols-5 gap-x-2 gap-y-2 w-fit md:w-auto max-w-50">
-            {ICON_LINKS.map((item) => (
+            {SOCIAL_LINKS.map((item) => (
                 <IconButton key={item.icon} destination={item.destination} icon={item.icon} label={item.label} />
             ))}
         </div>

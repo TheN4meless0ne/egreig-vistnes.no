@@ -35,11 +35,13 @@ export type cardProps = {
     body: string;
 };
 
-export type contactCardProps = {
-    icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
-    link: string;
+export type contactRowProps = {
+    /** Short label in the left column, e.g. "Email". */
     label: string;
+    /** What the visitor sees, e.g. the address or host name. */
     value: string;
+    /** Where the row links to, e.g. `mailto:…` or a profile URL. */
+    href: string;
 };
 
 export type cardGridItemProps = cardProps & {
