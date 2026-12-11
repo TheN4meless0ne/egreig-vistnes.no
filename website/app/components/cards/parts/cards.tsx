@@ -1,7 +1,9 @@
-import { cardProps, contactCardProps } from "../../../lib/filters";
+import { cardProps, contactRowProps } from "../../../lib/filters";
 import CircleAlert from "../../parts/icon/alert";
+import ArrowUpRightIcon from "../../parts/icon/arrowUpRight";
+import Link from "../../parts/link";
 
-export { Card, ProjectCard, ContactCard };
+export { Card, ProjectCard, ContactRow };
 
 
 
@@ -37,16 +39,18 @@ function ProjectCard ({ title, body }: cardProps) {
     );
 }
 
-function ContactCard ({ icon: Icon, label, link, value }: contactCardProps) {
+/** One ruled row in a contact list: mono label, value, arrow. Put it in an <li>. */
+function ContactRow({ label, value, href }: contactRowProps) {
     return (
-        <div className="inline-flex justify-start items-start gap-4 flex-wrap content-start p-4">
-            <div className="py-3">
-                <Icon />
-            </div>
-            <div>
-                <h1 className="text-lg font-semibold">{label}</h1>
-                <a href={`${link}:${value}`} className="text-muted-foreground">{value}</a>
-            </div>
-        </div>
+        <Link
+            href={href}
+            className="group flex min-h-14 items-center gap-4 transition-colors hover:text-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/40"
+        >
+            <span className="w-24 shrink-0 font-mono text-xs uppercase tracking-widest text-foreground/70">{label}</span>
+            <span className="min-w-0 flex-1 truncate">{value}</span>
+            <span className="shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                <ArrowUpRightIcon />
+            </span>
+        </Link>
     );
 }
