@@ -1,120 +1,58 @@
-"use client";
-import { ContactCard } from "../components/cards/parts/cards";
-import MailIcon from "../components/parts/icon/mail";
-import { useState } from "react";
+import { ContactRow } from "../components/cards/parts/cards";
+import ContactForm from "../components/contactForm";
 import { CONTACT_EMAIL } from "../lib/config";
+import { SOCIAL_LINKS } from "../lib/social";
 
-const MAX_MESSAGE_LENGTH = 2000;
+export const metadata = {
+    title: "Contact",
+    description: "Send me a message, or reach me by email or on social media.",
+};
+
+const DIRECT_LINKS = [
+    { label: "Email", value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
+    ...SOCIAL_LINKS.map((link) => ({
+        label: link.label,
+        value: new URL(link.destination).host,
+        href: link.destination,
+    })),
+];
+
+const eyebrow = "text-xs uppercase tracking-widest font-mono";
 
 export default function ContactPage() {
-    const [form, setForm] = useState({ name: "", email: "", message: "" });
-    const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
-    const [error, setError] = useState("");
-
-    function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
-        setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
-    }
-
-    async function handleSubmit(e: React.FormEvent) {
-        e.preventDefault();
-        setStatus("sending");
-        setError("");
-        try {
-            const res = await fetch("/api/contact", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(form),
-            });
-            if (res.status === 429) {
-                throw new Error(
-                    `Too many messages in a short time. Please wait a few minutes and try again, or email me at ${CONTACT_EMAIL}.`
-                );
-            }
-            const data = await res.json().catch(() => ({}));
-            if (!res.ok) throw new Error(data.error || "Something went wrong.");
-            setStatus("sent");
-        } catch (err) {
-            const message = err instanceof Error ? err.message : "Something went wrong.";
-            setError(message);
-            setStatus("error");
-        }
-    }
-
-    function handleReset() {
-        setForm({ name: "", email: "", message: "" });
-        setStatus("idle");
-        setError("");
-    }
-
     return (
-        <main className="flex-1 flex items-center justify-center px-6 py-8">
-            <section className="rounded-2xl py-10 md:px-10">
-                <div className="grid md:grid-cols-2 gap-8 items-stretch md:h-80">
-                    <div className="flex flex-col justify-between">
-                        <div>
-                            <p className="text-xs uppercase tracking-widest font-mono mb-3">
-                                Contact
-                            </p>
-                            <h1 className="text-3xl font-light mb-2">Let&apos;s talk</h1>
-                            <p className="text-sm leading-relaxed">
-                                Have a question or want to work together?
-                                Drop me a message and I&apos;ll get back to you soon.
-                            </p>
-                        </div>
-                        <div>
-                            <ContactCard
-                                icon={MailIcon}
-                                label="Email"
-                                link="mailto"
-                                value={CONTACT_EMAIL}
-                            />
-                        </div>
-                    </div>
-                    <div className="border border-border/40 rounded-xl p-6 flex flex-col gap-4">
-                        {status === "sent" ? (
-                            <div className="flex flex-col items-center justify-center h-full gap-3 text-center">
-                                <p className="text-sm font-medium">Message sent!</p>
-                                <p className="text-xs">I&apos;ll get back to you soon.</p>
-                                <button
-                                    onClick={handleReset}
-                                    className="text-xs text-blue-600 underline underline-offset-2"
-                                >
-                                    Send another
-                                </button>
-                            </div>
-                        ) : (
-                            <form onSubmit={handleSubmit} className="flex flex-col gap-4 h-full">
-                                <div className="flex flex-col gap-1">
-                                    <label htmlFor="name" className="text-xs">Name</label>
-                                    <input id="name" name="name" type="text" placeholder="Your name"
-                                        value={form.name} onChange={handleChange} required
-                                        className="text-sm bg-secondary border border-border rounded-lg px-3 py-2 outline-none focus:border-blue-500" />
-                                </div>
-                                <div className="flex flex-col gap-1">
-                                    <label htmlFor="email" className="text-xs">Email</label>
-                                    <input id="email" name="email" type="email" placeholder="you@email.com"
-                                        value={form.email} onChange={handleChange} required
-                                        className="text-sm bg-secondary border border-border rounded-lg px-3 py-2 outline-none focus:border-blue-500" />
-                                </div>
-                                <div className="flex flex-col gap-1 flex-1">
-                                    <label htmlFor="message" className="text-xs">Message</label>
-                                    <textarea id="message" name="message" placeholder="What's on your mind?"
-                                        value={form.message} onChange={handleChange} required
-                                        maxLength={MAX_MESSAGE_LENGTH}
-                                        className="flex-1 resize-none text-sm bg-secondary border border-border rounded-lg px-3 py-2 outline-none focus:border-blue-500" />
-                                </div>
-                                {status === "error" && (
-                                    <p className="text-xs text-red-500">{error}</p>
-                                )}
-                                <button type="submit" disabled={status === "sending"}
-                                    className="self-start text-sm font-medium bg-blue-300 hover:bg-blue-400 disabled:opacity-50 rounded-lg px-5 py-2.5 transition-colors">
-                                    {status === "sending" ? "Sending…" : "Send message"}
-                                </button>
-                            </form>
-                        )}
-                    </div>
+        <main className="flex flex-1 items-center">
+            {/* Source order is intro → form → direct links, so phones and keyboard users reach the form first.
+                From md up the form moves to the right column and spans both rows. */}
+            <div className="mx-auto grid w-full max-w-5xl items-start gap-x-24 gap-y-14 py-12 px-8 lg:px-0 md:grid-cols-2 md:py-12">
+
+                <div className="flex min-w-0 flex-col gap-5 md:col-start-1 md:row-start-1">
+                    <p className={eyebrow}>Contact</p>
+                    <h1 className="text-4xl font-light leading-[1.05] tracking-tight md:text-5xl">
+                        Let&apos;s talk.
+                    </h1>
+                    <p className="max-w-md leading-relaxed text-foreground/80">
+                        Have a question or want to work together? Drop me a message and I&apos;ll get back to you soon.
+                    </p>
                 </div>
-            </section>
+
+                <section aria-labelledby="form-title"
+                    className="flex min-w-0 flex-col gap-7 md:col-start-2 md:row-span-2 md:row-start-1 md:pt-2">
+                    <h2 id="form-title" className={`${eyebrow} text-foreground/70`}>Send a message</h2>
+                    <ContactForm />
+                </section>
+
+                <section aria-labelledby="direct-title" className="flex min-w-0 flex-col md:col-start-1 md:row-start-2">
+                    <h2 id="direct-title" className={`${eyebrow} mb-3 text-foreground/70`}>Or reach me directly</h2>
+                    <ul className="border-y border-foreground">
+                        {DIRECT_LINKS.map((item) => (
+                            <li key={item.label} className="border-t border-foreground/20 first:border-t-0">
+                                <ContactRow label={item.label} value={item.value} href={item.href} />
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            </div>
         </main>
     );
 }

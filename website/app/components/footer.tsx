@@ -2,13 +2,7 @@ import { IconButton, FooterLink } from "./parts/button";
 import Link from "./parts/link";
 import Logo from "./logo";
 import { getTrademark } from "../lib/trademark";
-
-const ICON_LINKS = [
-    { icon: "LinkedIn", label: "LinkedIn", destination: "https://linkedin.egreig-vistnes.no" },
-    { icon: "Github", label: "GitHub", destination: "https://github.egreig-vistnes.no" },
-    { icon: "XLogo", label: "X", destination: "https://x.egreig-vistnes.no" },
-    { icon: "YouTube", label: "YouTube", destination: "https://youtube.egreig-vistnes.no" },
-];
+import { SOCIAL_LINKS } from "../lib/social";
 
 const NAV_LINKS = [
     { name: "Portfolio", destination: "/portfolio" },
@@ -24,7 +18,7 @@ const RESOURCE_LINKS = [
 function IconLinks() {
     return (
         <div className="grid grid-cols-2 md:grid-cols-5 gap-x-2 gap-y-2 w-fit md:w-auto max-w-50">
-            {ICON_LINKS.map((item) => (
+            {SOCIAL_LINKS.map((item) => (
                 <IconButton key={item.icon} destination={item.destination} icon={item.icon} label={item.label} />
             ))}
         </div>
@@ -55,7 +49,7 @@ export default async function Footer() {
     const trademark = await getTrademark();
 
     return (
-        <div className="grid grid-cols-1 md:grid-cols-3 w-full items-start px-6 md:px-42 lg:px-48">
+        <div className="grid grid-cols-1 md:grid-cols-3 w-full items-start px-6 md:px-12 lg:px-24 xl:px-48">
             <div className="grid grid-cols-[auto_auto] justify-center gap-x-12 items-start md:grid-cols-1 md:justify-normal md:ml-4 md:gap-y-2">
                 <div className="grid gap-y-0 md:contents">
                     <div className="md:order-1">
