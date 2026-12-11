@@ -2,14 +2,20 @@ import { cardGrid2x2Props } from "../../lib/filters";
 import { ProjectCard } from "./parts/cards";
 import Link from "../parts/link";
 
+const eyebrow = "text-xs uppercase tracking-widest font-mono";
+
 export function CardGrid2x2({ heading, subheading, items }: cardGrid2x2Props) {
     return (
         <div className="w-full px-6 md:px-10 lg:px-16 py-4">
             <div className="inline-flex flex-col justify-start items-start gap-2">
-                <div className="justify-start text-2xl">{heading}</div>
-                <div className="justify-center text-xl">{subheading}</div>
+                <div className="flex min-w-0 flex-col gap-5 md:col-start-1 md:row-start-1">
+                    <p className={eyebrow}>{heading}</p>
+                    <h1 className="text-2xl font-light leading-[1.05] tracking-tight">
+                        {subheading}
+                    </h1>
+                </div>
             </div>
-            <div className="py-4 grid md:grid-cols-2 gap-8 md:gap-16">
+            <div className="py-8 grid md:grid-cols-2 gap-8 md:gap-16">
                 {items.length === 0 && (
                     <p className="text-neutral-500">Nothing featured yet.</p>
                 )}

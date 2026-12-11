@@ -24,7 +24,7 @@ export default function ContactPage() {
         <main className="flex flex-1 items-center">
             {/* Source order is intro → form → direct links, so phones and keyboard users reach the form first.
                 From md up the form moves to the right column and spans both rows. */}
-            <div className="mx-auto grid w-full max-w-5xl items-start gap-x-24 gap-y-14 py-12 px-8 lg:px-0 md:grid-cols-2 md:py-16">
+            <div className="mx-auto grid w-full max-w-5xl items-start gap-x-24 gap-y-14 py-12 px-8 lg:px-0 md:grid-cols-2 md:py-12">
 
                 <div className="flex min-w-0 flex-col gap-5 md:col-start-1 md:row-start-1">
                     <p className={eyebrow}>Contact</p>
