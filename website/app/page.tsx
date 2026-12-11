@@ -27,7 +27,7 @@ async function FeaturedProjects() {
 
 function Section({ children, muted = false }: {children: React.ReactNode; muted?: boolean }) {
     return (
-        <section className={`w-full ${muted ? "bg-gray-50 dark:bg-gray-900" : ""}`}>
+        <section className={`w-full ${muted ? "bg-gray-50 dark:bg-foreground/5" : ""}`}>
             <div className="mx-auto w-full max-w-[1512px] md:px-32">
                 {children}
             </div>
